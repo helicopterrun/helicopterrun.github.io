@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open in Elsinore</title>
+<meta name="description" content="This link opens a camera moment in Elsinore, the native client for Frigate NVR.">
+<link rel="stylesheet" href="../site.css">
+<style>
+.go{max-width:34rem;margin:4rem auto;padding:0 1.25rem;text-align:center}
+.go h1{margin-bottom:.5rem}.go p{margin:.75rem 0}
+.go .btn{display:inline-block;margin:.5rem .25rem;padding:.7rem 1.3rem;border-radius:.7rem;font-weight:600;text-decoration:none;border:1px solid currentColor}
+.go .small{font-size:.9rem;opacity:.8}
+</style>
+</head>
+<body class="doc">
+<main id="main" class="go">
+<h1>This link opens in Elsinore</h1>
+<p>Someone shared a camera moment with you. It plays from your own Frigate server, inside the Elsinore app. No video is stored on this website.</p>
+<p><a class="btn" id="open" href="../index.html" hidden>Open in Elsinore</a>
+<a class="btn" href="https://apps.apple.com/us/app/elsinore/id6797358423">Get Elsinore</a></p>
+<p class="small">You need the app, and your own sign-in to the same server as the person who sent the link. The details of the link stay on your device: this page never receives them.</p>
+<p class="small"><a href="../index.html">About Elsinore</a></p>
+</main>
+<script>
+// The link's details live after the "#", which browsers never send to a server.
+// Hand them to the app's own link form for people who already have Elsinore.
+(function () {
+  var h = location.hash.replace(/^#/, "");
+  if (!h && location.search.length > 1) h = location.search.slice(1);
+  if (!/^[A-Za-z0-9._~%&=+-]{1,480}$/.test(h)) return;
+  var a = document.getElementById("open");
+  a.href = "elsinore://go?" + h;
+  a.hidden = false;
+})();
+</script>
+</body>
+</html>
