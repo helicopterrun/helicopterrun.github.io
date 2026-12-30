@@ -179,6 +179,10 @@ img {
   margin: 1.2rem 0;
 }
 img.shot { max-width: 320px; }
+/* Wide pictures (Mac windows): full content width, never upscaled past 900 px. */
+img.shot-wide { width: 100%; max-width: 900px; }
+/* Tall crops of one column of a Mac window. */
+img.shot-column { max-width: 340px; }
 
 .applies {
   margin: 0 0 0.9rem; font-size: 0.78rem; color: var(--muted-2);

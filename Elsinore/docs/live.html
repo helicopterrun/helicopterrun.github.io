@@ -33,6 +33,7 @@
 <p class="nav-h">Docs</p><ul>
 <li><a href="../docs/index.html">Overview</a></li>
 <li><a href="../docs/getting-started.html">Getting started</a></li>
+<li><a href="../docs/unlock.html">Free and Unlock</a></li>
 <li><a href="../docs/connect.html">Connect</a></li>
 <li class="here"><a href="../docs/live.html" aria-current="page">Live</a></li>
 <li><a href="../docs/scrub.html">Scrub</a></li>
@@ -43,6 +44,7 @@
 <li><a href="../docs/sidecar.html">Sidecar</a></li>
 <li><a href="../docs/mac.html">Mac</a></li>
 <li><a href="../docs/mac-theater.html">Mac Theater</a></li>
+<li><a href="../docs/sound.html">Sound</a></li>
 <li><a href="../docs/settings.html">Settings</a></li>
 <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
 </ul>
@@ -67,7 +69,8 @@
 <p><img alt="The Live grid on iPhone: ten camera tiles in two columns, each labelled with the camera name and a green status dot, over a tab bar reading Live, Scrub, Search, Review, Settings." class="shot" src="../img/live.png" /></p>
 <h2 id="the-grid">The grid</h2>
 <p>Each tile carries the camera name, a status dot, and a still that refreshes
-as the app polls. Tapping a tile opens that camera on the Scrub tab.</p>
+as the app polls. Tapping a tile opens that camera on the Scrub page, at the
+live edge.</p>
 <p>A tile that has gone quiet shows a <strong>Stale</strong> badge and a yellow dot. A tile
 whose first frame never arrived shows a grey dot over a camera placeholder.
 (VoiceOver reads these as "last updated" and "Unavailable".) Those two
@@ -86,9 +89,16 @@ stagger, and orders cameras within a group by Frigate's own <code>ui.order</code
 drag. Each drag is saved immediately; there is no save button.
 <strong>Reset to default</strong> puts the automatic grouping back.</p>
 <h2 id="single-camera">Single camera</h2>
-<p>Tapping a tile opens that camera on the <a href="scrub.html">Scrub</a> tab: the live
-picture at the top, the reel below it, so moving from "what is happening
-now" to "what happened an hour ago" does not mean changing screens.</p>
+<p>Tapping a tile opens that camera on the <a href="scrub.html">Scrub</a> page: the live
+picture at the top, and under it the ribbon of the camera's recent events
+ending at NOW (or, for a camera with no events, a chart of its last six
+hours of movement), with the reel below. Moving from "what is happening
+now" to "what happened an hour ago" does not mean changing screens. Tap a
+tile on the ribbon to travel to that event.</p>
+<p>Live view is free. The ribbon, the chart and the reel are part of
+<a href="unlock.html">Elsinore Unlock</a> when your server runs Marcellus; until you
+unlock, the page shows the live picture with an <strong>Unlock</strong> card where the
+reel would be.</p>
 <p>Viewing a camera also publishes a Handoff activity carrying the camera name
 and playback time, so you can pick the same moment up on another Apple
 device. See <a href="mac.html#handoff">Mac</a>.</p>
@@ -104,8 +114,9 @@ uses to set up WebRTC, so it gets through where WebRTC's own media port is
 blocked. If MSE
 cannot start either, the app tries HLS (Frigate 0.17 and earlier; Frigate
 0.18 no longer serves it), and after that shows a still picture that
-refreshes every second and tries live video again shortly. MSE carries no
-sound yet, so the mute button is greyed out while it is in use. Three
+refreshes every second and tries live video again shortly. When a camera
+sends AAC audio, MSE plays its sound once you unmute. The picture
+stays if the sound has to be dropped. Three
 things send WebRTC to the fallback:</p>
 <ul>
 <li><strong>Signalling failed</strong>: the app could not negotiate with go2rtc at all.</li>
@@ -118,7 +129,8 @@ things send WebRTC to the fallback:</p>
 stop arriving on a stream that still claims to be playing, it moves on to
 the next fallback mid-stream rather than showing you a frozen picture.</p>
 <h3 id="what-the-fallback-feels-like">What the fallback feels like</h3>
-<p>MSE shows each frame as it arrives but has no sound. HLS is segmented, so it is several
+<p>MSE shows each frame as it arrives, and plays sound on cameras that send AAC
+audio. A camera with another audio format stays silent on MSE. HLS is segmented, so it is several
 seconds behind real time rather than under one. Everything still works; it
 is just not live in the way WebRTC is live. If your remote setup always
 falls back, an
@@ -134,7 +146,7 @@ Connection Doctor › <strong>Copy live diagnostics</strong> into a bug report.<
 you see on the <a href="scrub.html#the-live-chip">Scrub reel's LIVE chip</a> is about
 your position in the recording, not about stream latency.</p>
 <footer class="pagefoot">
-<p>Last updated: November 17, 2026</p>
+<p>Last updated: November 23, 2026</p>
 <p>Elsinore is not affiliated with the Frigate project. Contact:
 <a href="mailto:helicopterrun@gmail.com">helicopterrun@gmail.com</a></p>
 <p><a href="../index.html">Home</a> &middot; <a href="../support.html">Support</a> &middot;

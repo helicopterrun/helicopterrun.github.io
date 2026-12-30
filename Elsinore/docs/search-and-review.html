@@ -33,6 +33,7 @@
 <p class="nav-h">Docs</p><ul>
 <li><a href="../docs/index.html">Overview</a></li>
 <li><a href="../docs/getting-started.html">Getting started</a></li>
+<li><a href="../docs/unlock.html">Free and Unlock</a></li>
 <li><a href="../docs/connect.html">Connect</a></li>
 <li><a href="../docs/live.html">Live</a></li>
 <li><a href="../docs/scrub.html">Scrub</a></li>
@@ -43,6 +44,7 @@
 <li><a href="../docs/sidecar.html">Sidecar</a></li>
 <li><a href="../docs/mac.html">Mac</a></li>
 <li><a href="../docs/mac-theater.html">Mac Theater</a></li>
+<li><a href="../docs/sound.html">Sound</a></li>
 <li><a href="../docs/settings.html">Settings</a></li>
 <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
 </ul>
@@ -73,7 +75,8 @@ them.</p>
 detected, how long ago it was, its severity, and an <strong>i</strong> button that opens
 the event detail page. From there you can play the clip, see the object
 tracks, and open <a href="investigate.html">Explore</a>. Tap the row itself to open
-that moment in Scrub.</p>
+that moment in Scrub. Before you unlock, on a server with Marcellus, it opens
+the event's detail page instead.</p>
 <h2 id="filters">Filters</h2>
 <p>The filter button opens:</p>
 <ul>
@@ -87,8 +90,21 @@ that moment in Scrub.</p>
 <li><strong>Objects</strong> and <strong>Zones</strong>: these are filtered on the device, because
   Frigate's review endpoint cannot filter by object or zone. Loading may
   take a few more requests as a result.</li>
+<li><strong>Sub-labels</strong>: the names your server has attached to detections (a
+  recognised person, a delivery logo). Shown only when your server has any.
+  Tick one or more and the results come from the server's own event
+  history instead of the review feed, so Severity does not apply. A
+  sub-label that is a named person in <a href="whos-there.html">Who's There</a> shows
+  as that person, and tapping it opens their page.</li>
+<li><strong>Plates</strong>: shown only when your server has recognised licence plates.
+  Type part of a plate to list the plates that contain it, then tick the
+  ones to find. The text you type only narrows the list; what is sent is the
+  plate exactly as your server recorded it.</li>
 <li><strong>Clear all</strong>, <strong>Cancel</strong>, and <strong>Apply</strong>.</li>
 </ul>
+<p>Sub-label and plate picks last for the session only. They are never saved,
+and the app keeps the lists in memory only, refreshed when you open Search
+(at most every five minutes) and dropped when you change server or sign out.</p>
 <p>Sort (Newest first, Oldest first, Alerts first) is a separate menu in the
 toolbar.</p>
 <p>The filter button fills in when a filter is active. Search text and sort
@@ -98,7 +114,10 @@ order do not count toward that, since they are visible on screen anyway.</p>
 against the camera name, the detected objects, any sub-label (a recognised
 face or plate), and the zones. Nothing is sent anywhere and nothing is
 saved. A <strong>Did you mean</strong> chip offers a correction when your query looks
-like a typo.</p>
+like a typo. When what you type matches a sub-label or plate your server
+knows, a tappable suggestion offers to filter by it (or, for a named person,
+to open their page). Rows show the sub-label after the objects, for example
+"person · Alex".</p>
 <h3 id="deeper-search">Deeper search</h3>
 <p>If the instant results do not have it, the feed offers <strong>Search the footage itself</strong>.
 When results run thin, a <strong>Keep looking</strong> prompt loads more. Long-press a
@@ -118,15 +137,17 @@ so.</p>
 first, with <strong>Alerts | All</strong> under the title and a divider where your last
 absence ended. Tap a card to expand it and play it in place (one at a time).
 Buttons on a card: <strong>Explore</strong>, <strong>Open in Scrub</strong>, and <strong>Open sighting</strong>.
-On Mac, Review is an item in the sidebar. Encounters need the <a href="sidecar.html">sidecar</a>.</p>
+On Mac, Review is an item in the sidebar. Encounters need the <a href="sidecar.html">sidecar</a>,
+and on iPhone and iPad the Review tab is part of <a href="unlock.html">Elsinore Unlock</a>:
+before you unlock it shows a preview and an <strong>Unlock</strong> button.</p>
 <h2 id="recognised-names">Recognised names</h2>
 <p>Where Frigate has a sub-label for an object, a recognised face or a read
 licence plate, Elsinore shows that name on the row, on the
-<a href="scrub.html#the-dossier-card">dossier card</a>, and on the event detail page.</p>
+<a href="scrub.html#the-event-card">event card</a>, and on the event detail page.</p>
 <p>With the sidecar's face recognition on, you can name, merge and correct
 faces in the app itself; see <a href="whos-there.html">People</a>.</p>
 <footer class="pagefoot">
-<p>Last updated: November 13, 2026</p>
+<p>Last updated: November 23, 2026</p>
 <p>Elsinore is not affiliated with the Frigate project. Contact:
 <a href="mailto:helicopterrun@gmail.com">helicopterrun@gmail.com</a></p>
 <p><a href="../index.html">Home</a> &middot; <a href="../support.html">Support</a> &middot;

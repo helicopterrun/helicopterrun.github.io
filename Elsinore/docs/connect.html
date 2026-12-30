@@ -33,6 +33,7 @@
 <p class="nav-h">Docs</p><ul>
 <li><a href="../docs/index.html">Overview</a></li>
 <li><a href="../docs/getting-started.html">Getting started</a></li>
+<li><a href="../docs/unlock.html">Free and Unlock</a></li>
 <li class="here"><a href="../docs/connect.html" aria-current="page">Connect</a></li>
 <li><a href="../docs/live.html">Live</a></li>
 <li><a href="../docs/scrub.html">Scrub</a></li>
@@ -43,6 +44,7 @@
 <li><a href="../docs/sidecar.html">Sidecar</a></li>
 <li><a href="../docs/mac.html">Mac</a></li>
 <li><a href="../docs/mac-theater.html">Mac Theater</a></li>
+<li><a href="../docs/sound.html">Sound</a></li>
 <li><a href="../docs/settings.html">Settings</a></li>
 <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
 </ul>
@@ -63,6 +65,7 @@
 </li>
 <li><a href="#credentials-and-the-keychain">Credentials and the Keychain</a></li>
 <li><a href="#remote-access">Remote access</a></li>
+<li><a href="#home-and-away-addresses">Home and away addresses</a></li>
 <li><a href="#stock-frigate-and-https">Stock Frigate and HTTPS</a></li>
 <li><a href="#connection-doctor">Connection Doctor</a></li>
 <li><a href="#changing-or-removing-a-server">Changing or removing a server</a></li>
@@ -79,15 +82,16 @@ carries Back and Continue.</p>
 fast." One button: <strong>Get Started</strong>.</p>
 <h3 id="server">Server</h3>
 <p>"Connect to a Marcellus sidecar (port 5001, plain http) or straight to
-Frigate. Frigate's own https port needs a trusted certificate." Fill in the server URL, username, and password, then tap <strong>Test
+Frigate. Frigate's own https port uses a self-signed certificate that Elsinore
+can ask you to trust on your home network." Fill in the server URL, username, and password, then tap <strong>Test
 connection</strong>. Continue stays disabled until that test succeeds, because the
 successful test is also what commits your credentials.</p>
 <p><strong>Which address?</strong> If you run a Marcellus sidecar, enter its address and
 port, for example <code>http://192.168.1.10:5001</code>. Otherwise enter Frigate's
 login-protected port, 8971, and read
 <a href="#stock-frigate-and-https">Stock Frigate and HTTPS</a> first: a stock Frigate
-serves that port over https with a self-signed certificate, which the app
-refuses, even though a browser would let you click through the warning. The
+serves that port over https with a self-signed certificate. Elsinore shows
+it to you and asks whether to trust it, on your home network only. The
 username and password are your Frigate login. The device does have to be
 able to reach the address; see <a href="#remote-access">Remote access</a>.</p>
 <p>If the test fails, a <strong>Connection Doctor</strong> button appears under the result
@@ -156,18 +160,76 @@ low-latency WebRTC live video work remotely.</p>
 works too. Live video may fall back to higher-latency HLS, because WebRTC
 media travels on its own port and many proxies do not pass it through. See
 <a href="live.html#webrtc-mse-and-hls">Live</a> for what that fallback looks like.</p>
-<p>Self-signed certificates do not work; the Connection Doctor says so
-explicitly when it sees one. See the next section for what to do about it.</p>
+<p>A self-signed certificate is accepted only after you trust it, and only on
+your home network. For remote access use a certificate the system already
+trusts. See the next section.</p>
+<h2 id="home-and-away-addresses">Home and away addresses</h2>
+<p>One server can have two addresses. The one you entered during setup is the
+<strong>main address</strong>. It is how the app identifies the server, so use the one that
+works from anywhere, such as a tailnet name. In Settings › Server you can add
+an optional <strong>home address</strong>, for example the server's address on your local
+network.</p>
+<p>When your device is on Wi-Fi or a wired network, the app checks whether the
+home address answers. If it does, the app uses it, which is usually faster at
+home. If it does not answer, or you are on cellular only, the app uses the
+main address. It checks again when the network changes and when you return to
+the app, and it waits a few seconds before switching back so a flaky network
+does not make it flip between the two.</p>
+<ul>
+<li>You sign in once. The home address uses the same username and password, so
+  saving it asks for no password.</li>
+<li>Switching reconnects live video and recorded playback. Your sign-in and your
+  saved caches stay.</li>
+<li>Settings › Server shows a <strong>Connected through</strong> line that says Home address
+  or Main address.</li>
+<li>The Connection Doctor tests both addresses.</li>
+<li>Leave the field empty if you use Tailscale or one address everywhere.</li>
+</ul>
+<p>Home and away addresses are not part of the first-run setup. Add the home
+address afterwards in Settings › Server.</p>
 <h2 id="stock-frigate-and-https">Stock Frigate and HTTPS</h2>
+<p><strong>Elsinore can trust your Frigate's certificate on your home network.</strong></p>
 <p>Frigate's login-protected port, 8971, serves https with a certificate
-Frigate made for itself. Apple's system refuses a certificate that no trusted
-authority signed, and the app has no way to override that. A browser shows a
-warning you can click past; the app cannot. Pointing the app at
-<code>https://&lt;your-frigate&gt;:8971</code> on a stock install therefore fails with "This
-server's certificate is not trusted". Pointing it at <code>http://</code> on the same
-port fails with "This port expects https://", because Frigate answers plain
-http on that port with HTTP 400.</p>
-<p>Pick one of three ways forward:</p>
+Frigate made for itself. Apple's system does not recognise it, so a plain
+connection fails with "This server's certificate is not trusted". A browser lets
+you click past that warning. Elsinore asks you instead:</p>
+<ol>
+<li>Enter <code>https://&lt;your-frigate&gt;:8971</code> and tap <strong>Test connection</strong>.</li>
+<li>Tap <strong>Review Certificate…</strong>. Elsinore shows the server's address, the
+   certificate's name, whether it is self-signed, its dates, its key, and its
+   SHA-256 fingerprint.</li>
+<li>If it looks right, tap <strong>Trust This Server</strong>. Elsinore accepts that
+   certificate, and only that one, for that server, and tests the connection
+   again. If the certificate ever changes, you will be asked again.</li>
+</ol>
+<p><strong>How to check the fingerprint.</strong> Under <strong>How to check</strong> the sheet shows a
+command. Run it on the Frigate host, or on any computer on your network:</p>
+<pre><code class="language-sh">openssl s_client -connect 192.168.1.10:8971 &lt;/dev/null 2&gt;/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform DER | openssl dgst -sha256
+</code></pre>
+<p>It prints a line that ends with the same fingerprint, in lower case and
+without the colons. The fingerprint is a hash of the certificate's public key,
+so <code>openssl x509 -fingerprint</code>, which hashes the whole certificate, prints a
+different value.</p>
+<p><strong>Home network only.</strong> The system lets an app trust a server's own
+certificate only at an address that is local: a private IP address such as
+<code>192.168.1.10</code>, a <code>.local</code> name, or a name without dots such as <code>frigate</code>.
+It does not work for a public address, for a fully qualified name such as
+<code>frigate.example.com</code> or <code>nvr.your-tailnet.ts.net</code>, or for Tailscale
+addresses that start with <code>100.</code>. For those, and for remote access, use one of
+the other routes below. Elsinore tells you when an address cannot be trusted
+this way and why.</p>
+<p><strong>If the certificate changes.</strong> Frigate keeps its certificate across a restart
+but makes a new one when its container is recreated. Elsinore then blocks the
+connection and says "This server's certificate has changed since you trusted
+it", because something else answering at that address would look the same.
+Settings › Server shows the old and new fingerprints, with <strong>Trust New
+Certificate</strong> and <strong>Keep Blocking</strong>. <strong>Forget This Certificate</strong> removes what
+you trusted; the next connection fails until you review it again.</p>
+<p><strong>Plain http on the same port.</strong> Pointing the app at <code>http://</code> on port 8971
+fails with "This port expects https://", because Frigate answers plain http on
+that port with HTTP 400. Use <code>https://</code>, then trust the certificate as above.</p>
+<p><strong>Other ways forward</strong>, for remote access or if you would rather not trust a
+self-signed certificate:</p>
 <ol>
 <li><strong>Connect through the Marcellus sidecar.</strong> The sidecar talks to Frigate
    for you and the app reaches it over plain http on your network, for example
@@ -181,9 +243,11 @@ http on that port with HTTP 400.</p>
    <a href="https://tailscale.com/">Tailscale</a>, and use the <code>https://</code> name the
    certificate is for.</li>
 </ol>
-<p>The Connection Doctor names which of these situations you are in. If you use
-the sidecar and it cannot verify Frigate's certificate, the Doctor says so
-and names the <code>frigate.verify_tls</code> setting.</p>
+<p>The Connection Doctor names which of these situations you are in, offers
+<strong>Review Certificate…</strong> when the certificate can be trusted, and says "Using
+the certificate you trusted" when a connection relies on one. If you use the
+sidecar and it cannot verify Frigate's certificate, the Doctor says so and
+names the <code>frigate.verify_tls</code> setting.</p>
 <h2 id="connection-doctor">Connection Doctor</h2>
 <p>Settings › Server › Connection Doctor. It runs a ladder of checks in order
 and stops at the first hard failure, reporting each rung as it completes:</p>
@@ -221,7 +285,7 @@ report if live video does not start. <strong>Clear</strong> empties it.</p>
   zone classifications, and returns to the welcome screen.</li>
 </ul>
 <footer class="pagefoot">
-<p>Last updated: November 18, 2026</p>
+<p>Last updated: November 21, 2026</p>
 <p>Elsinore is not affiliated with the Frigate project. Contact:
 <a href="mailto:helicopterrun@gmail.com">helicopterrun@gmail.com</a></p>
 <p><a href="../index.html">Home</a> &middot; <a href="../support.html">Support</a> &middot;

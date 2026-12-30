@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound on Mac — Elsinore</title>
+<meta name="description" content="The Mac Sound window: reading the spectrogram, boxing one sound, hearing it on its own, labelling, cleaning up, exporting, keeping recordings, and the keyboard shortcuts.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="../index.html"><svg class="mark" width="34" height="34" viewBox="0 0 56 56" role="img" aria-label="Elsinore castle mark">
+<rect width="56" height="56" rx="12" fill="var(--mark-bg)"/>
+<g fill="var(--accent)">
+<rect x="10" y="22" width="5" height="16"/><polygon points="10,22 12.5,15 15,22"/>
+<rect x="19" y="26" width="5" height="12"/><polygon points="19,26 21.5,20 24,26"/>
+<rect x="28" y="24" width="5" height="14"/><polygon points="28,24 30.5,17 33,24"/>
+<rect x="37" y="21" width="5" height="17"/><polygon points="37,21 39.5,13 42,21"/>
+<rect x="8" y="36" width="40" height="2.5"/>
+</g>
+<polyline points="8,44 16,41 24,44 32,41 40,44 48,41" fill="none" stroke="var(--mint)" stroke-width="2.5"/>
+</svg><span>Elsinore</span></a>
+<p class="brand-sub">Native client for Frigate NVR</p>
+</header>
+<div class="shell">
+<nav class="sitenav" aria-label="Site sections">
+<p class="nav-h">Site</p><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../support.html">Support</a></li>
+<li><a href="../privacy.html">Privacy</a></li>
+</ul>
+<p class="nav-h">Docs</p><ul>
+<li><a href="../docs/index.html">Overview</a></li>
+<li><a href="../docs/getting-started.html">Getting started</a></li>
+<li><a href="../docs/unlock.html">Free and Unlock</a></li>
+<li><a href="../docs/connect.html">Connect</a></li>
+<li><a href="../docs/live.html">Live</a></li>
+<li><a href="../docs/scrub.html">Scrub</a></li>
+<li><a href="../docs/search-and-review.html">Search and Review</a></li>
+<li><a href="../docs/alerts.html">Alerts</a></li>
+<li><a href="../docs/investigate.html">Explore</a></li>
+<li><a href="../docs/whos-there.html">People</a></li>
+<li><a href="../docs/sidecar.html">Sidecar</a></li>
+<li><a href="../docs/mac.html">Mac</a></li>
+<li><a href="../docs/mac-theater.html">Mac Theater</a></li>
+<li class="here"><a href="../docs/sound.html" aria-current="page">Sound</a></li>
+<li><a href="../docs/settings.html">Settings</a></li>
+<li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</nav>
+<main id="main">
+<p class="applies">Applies to: macOS 26.5</p>
+<h1>Sound on Mac</h1>
+<details class="toc" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#reading-the-picture">Reading the picture</a></li>
+<li><a href="#zoom-in-on-the-calls">Zoom in on the calls</a></li>
+<li><a href="#make-faint-sounds-stand-out">Make faint sounds stand out</a></li>
+<li><a href="#draw-a-box-around-one-call">Draw a box around one call</a></li>
+<li><a href="#hear-just-that-sound">Hear just that sound</a></li>
+<li><a href="#the-numbers">The numbers</a></li>
+<li><a href="#name-it">Name it</a></li>
+<li><a href="#clean-up-the-background">Clean up the background</a></li>
+<li><a href="#save-it">Save it</a></li>
+<li><a href="#keep-a-recording">Keep a recording</a></li>
+<li><a href="#finding-sounds">Finding sounds</a></li>
+<li><a href="#keyboard-shortcuts">Keyboard shortcuts</a></li>
+</ul>
+</div>
+</details>
+<p>Sound is a Mac window for looking at what a camera's microphone heard. It
+shows a recording as a picture, lets you box one sound, play it on its own,
+measure it, name it, quiet the background, and save it as an audio file. It
+needs the <a href="sidecar.html">Marcellus sidecar</a> with a microphone source, such as
+the wildlife camera; <strong>Window &gt; Sound</strong> is dimmed when there is none.</p>
+<p>This page follows the order of the guided tour in <strong>Help &gt; Tutorials</strong>, in
+builds that include it. The tour runs on a sample recording, so nothing of
+yours changes while you take it.</p>
+<p>To start it, choose <strong>Help &gt; Tutorials</strong> and pick the tour. The first time you
+open the Sound window, a card also offers it: press <strong>Take the tour</strong>, or
+<strong>Not now</strong> to skip it. <strong>Show offer again</strong> in the Tutorials window brings
+that card back.</p>
+<p><img alt="The Sound window with the first step of the tour, Welcome to Sound, over a spectrogram of the sample recording: a row of bird calls with a steady hum line below them, the Sightings list on the left and the inspector on the right." class="shot-wide" src="../img/sound-tour-overview.png" /></p>
+<h2 id="reading-the-picture">Reading the picture</h2>
+<p>The big picture is a spectrogram. <strong>Time runs left to right</strong> and <strong>pitch runs
+bottom to top</strong>, in hertz (Hz): the higher the number, the higher the note.
+<strong>Brighter means louder.</strong> A bird call shows as a bright mark, a steady hum as
+a thin line that runs the whole way across, and wind as a haze.</p>
+<p>Scroll to pan, and pinch or Command-scroll to zoom. A click moves the playhead.</p>
+<p><img alt="Step 2 of the tour, Reading the picture, over the whole 20-second sample. Pitch is labelled in kilohertz up the left edge, time along the bottom, and about two dozen bright bird calls sit between the 2 and 4 kHz marks, above a thin hum line." class="shot-wide" src="../img/sound-tour-picture.jpg" /></p>
+<h2 id="zoom-in-on-the-calls">Zoom in on the calls</h2>
+<p>The plus and minus buttons at the left of the toolbar zoom in and out around
+the middle of what you see, and <strong>Fit</strong> shows the whole recording. The number
+beside them is how many seconds the picture spans.</p>
+<p>The second toolbar row sets how the picture is made: the analysis window
+(short windows show timing, long ones show pitch), the lowest and highest
+pitch drawn, and whether the time axis counts from the start or shows the
+clock.</p>
+<h2 id="make-faint-sounds-stand-out">Make faint sounds stand out</h2>
+<p><strong>Contrast</strong> has two sliders. The left one is the floor: anything quieter than
+it draws black. The right one is the ceiling: anything louder draws as bright
+as it can be. Raise the floor to hide faint noise; lower the ceiling to lift a
+quiet call. <strong>Reset</strong> returns to the contrast the recording suggested. The
+colour map (Magma, Viridis or Grey), a linear or log pitch axis, and Hum
+lines (known machine hum, drawn as thin guides) sit beside it.</p>
+<p><img alt="Step 4 of the tour, Make faint sounds stand out. The two contrast sliders are outlined in the toolbar, and the picture is zoomed in on the calls between 0:06 and 0:12." class="shot-wide" src="../img/sound-tour-contrast.jpg" /></p>
+<h2 id="draw-a-box-around-one-call">Draw a box around one call</h2>
+<p>Press on the picture and drag. The rectangle you draw is a <strong>box</strong>: a stretch
+of time and a band of pitch. Everything below, such as playing, measuring,
+naming and exporting, works on the selected box.</p>
+<p>Drag a box to move it, drag its handles to resize it, and press Delete to
+remove it. Every box in the recording is also listed in the table under the
+picture; click a row to select the box and scroll to it. Undo and Redo work on
+boxes and labels.</p>
+<h2 id="hear-just-that-sound">Hear just that sound</h2>
+<p>In the <strong>Isolate</strong> section, <strong>Play selection</strong> plays only the time inside the
+box. <strong>Loop</strong> repeats it. <strong>Band only</strong> also removes every pitch outside the
+box, and dims those parts of the picture, so you hear just that band.</p>
+<p><img alt="Step 6 of the tour, Hear just that sound. A small box is drawn around one bird call, and the Play selection button in the right-hand column is outlined." class="shot-wide" src="../img/sound-tour-box.jpg" /></p>
+<p>The transport in the toolbar plays the whole recording. <strong>Space</strong> plays and
+pauses, a speed control offers 1x, 0.5x and 0.25x, and <strong>Boost</strong> raises the
+level of the selected box, or of what is on screen, for listening only.</p>
+<h2 id="the-numbers">The numbers</h2>
+<p>The <strong>Selection</strong> section measures the box:</p>
+<ul>
+<li><strong>Begin, End and Duration</strong> of the box.</li>
+<li><strong>Low and High</strong>: its band, in hertz.</li>
+<li><strong>Peak frequency</strong>: the single strongest pitch inside it.</li>
+<li><strong>Centre frequency</strong>: the pitch that splits the box's energy in half.</li>
+<li><strong>5% and 95% frequency</strong> and <strong>90% bandwidth</strong>: the pitches under which 5% and
+  95% of the energy lies, and the width between them, where most of the sound is.</li>
+<li><strong>Delta time</strong>: the length of the box, in seconds.</li>
+<li><strong>Band level</strong> and <strong>RMS</strong>: how loud it is, in dBFS (0 is the loudest the file
+  can hold, so quieter sounds are negative).</li>
+</ul>
+<p>Frequencies are measured from 20 Hz up, so a steady offset or rumble below that
+does not move them, and the levels have the steady offset removed.</p>
+<h2 id="name-it">Name it</h2>
+<p>The label under the numbers has a <strong>Species</strong> field, a <strong>Call type</strong>, a
+<strong>Certainty</strong>, and <strong>Notes</strong>. Type a species and press Return; the names you
+use are remembered and offered as suggestions, and the arrow beside the field
+lists them with an Unknown choice. With a box selected, the keys <strong>1 to 9</strong>
+apply the nine most recently used species. Labels are saved with the box and
+travel with it into an export's selection table.</p>
+<p><img alt="Step 8 of the tour, Name it. The right-hand column shows the box's begin, end, duration and band in hertz, with Sample bird typed into the Species field." class="shot-column" src="../img/sound-tour-name.png" /></p>
+<h2 id="clean-up-the-background">Clean up the background</h2>
+<p>The <strong>Clean up</strong> section makes a cleaned copy and leaves the original alone.</p>
+<ul>
+<li><strong>De-rumble</strong> removes low rumble below a cutoff you choose.</li>
+<li><strong>Noise reduction</strong> takes steady background noise out; its slider sets how
+  much.</li>
+<li><strong>Learn noise</strong> takes the selected box's stretch of time as a sample of the
+  noise to remove, instead of finding it automatically; <strong>Clear</strong> goes back
+  to automatic.</li>
+</ul>
+<p>When the cleaned copy is ready, the <strong>Original / Cleaned / Removed</strong> switch in
+the toolbar lights up. Cleaned is the result, and Removed is everything the
+clean-up took out, so you can hear whether it took out any of the sound you
+wanted. The switch changes both what you see and what you hear, and keeps the
+playhead where it was. <strong>Backslash</strong> flips between Original and Cleaned, and
+<strong>R</strong> shows Removed.</p>
+<p><img alt="Step 10 of the tour, Compare before and after. The Original, Cleaned and Removed switch is outlined in the toolbar, Cleaned is chosen, and a Cleaned badge sits in the corner of the picture." class="shot-wide" src="../img/sound-tour-compare.jpg" /></p>
+<h2 id="save-it">Save it</h2>
+<p><strong>Export</strong> saves audio. Choose <strong>Selected box</strong> (with 0, 0.5, 1 or 2 seconds of
+real audio before and after) or the <strong>Whole recording</strong>, then how it is
+processed: untouched, band only, cleaned, or cleaned and band only. You can
+normalise to -3 dB, avoid clipping, and write the box table beside the audio
+as a text file. The formats are WAV, FLAC, WAV with 32-bit float samples (which
+never clips) and AAC in an M4A file, which is lossy and suits sites such as
+iNaturalist.</p>
+<p>Archives such as Macaulay Library and eBird want untouched, unfiltered audio, so
+Export warns when you have chosen cleaned or band-only. <strong>File &gt; Export
+Selection</strong> (Command-E) starts the same export.</p>
+<h2 id="keep-a-recording">Keep a recording</h2>
+<p>A camera deletes its microphone audio after about 48 hours (the history) or a
+week (sightings). <strong>Keep this recording</strong> copies the original audio onto this
+Mac, untouched, with its boxes, labels and a notes field. Kept recordings are
+listed on the left under <strong>Kept</strong>, open without a server, and stay until you
+remove them. Nothing is ever kept, or deleted, automatically.</p>
+<h2 id="finding-sounds">Finding sounds</h2>
+<p>The list on the left shows the sightings that have a recording, newest first,
+grouped by day. Above the picture, the <strong>48-hour strip</strong> shows the camera's
+microphone history: where it has audio (gaps stay dark), the day boundaries,
+a marker for each sighting, and a row of activity that shows when sounds
+happened. Click the strip to open a window of recording centred on that time,
+or a marker to open that sighting. The arrows and the length menu step the
+window earlier or later and make it 1, 2, 5 or 10 minutes long. If the camera
+cannot give its history, the strip says why in a sentence instead.</p>
+<p><img alt="Step 13 of the tour, Finding sounds. The 48-hour strip above the picture is outlined; in the tour it holds a note that a camera's history would be drawn there." class="shot-wide" src="../img/sound-tour-strip.jpg" /></p>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<p>These keys work in the Sound window when no text field is being edited:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space</td>
+<td>Play or pause</td>
+</tr>
+<tr>
+<td>Backslash</td>
+<td>Original or Cleaned</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Removed or Original</td>
+</tr>
+<tr>
+<td>1 to 9</td>
+<td>Apply a recent species to the selected box</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Delete the selected box</td>
+</tr>
+<tr>
+<td>Command-R</td>
+<td>Refresh the sightings and history</td>
+</tr>
+<tr>
+<td>Command-E</td>
+<td>Export the selected box</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Sound</strong> menu lists the rest. Each of them is Control-Command plus a key:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Down, Up</td>
+<td>Next or previous sighting</td>
+</tr>
+<tr>
+<td>Right, Left</td>
+<td>Next or previous history window</td>
+</tr>
+<tr>
+<td>] and [</td>
+<td>Next or previous box</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Play the selected box</td>
+</tr>
+<tr>
+<td>= and -</td>
+<td>Zoom in and out</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Fit the recording</td>
+</tr>
+<tr>
+<td>. and ,</td>
+<td>Pan right and left</td>
+</tr>
+<tr>
+<td>Home, End</td>
+<td>Jump to the start or the end</td>
+</tr>
+</tbody>
+</table>
+<footer class="pagefoot">
+<p>Last updated: December 29, 2026</p>
+<p>Elsinore is not affiliated with the Frigate project. Contact:
+<a href="mailto:helicopterrun@gmail.com">helicopterrun@gmail.com</a></p>
+<p><a href="../index.html">Home</a> &middot; <a href="../support.html">Support</a> &middot;
+<a href="../privacy.html">Privacy</a> &middot; <a href="../docs/index.html">Docs</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

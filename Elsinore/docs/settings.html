@@ -33,6 +33,7 @@
 <p class="nav-h">Docs</p><ul>
 <li><a href="../docs/index.html">Overview</a></li>
 <li><a href="../docs/getting-started.html">Getting started</a></li>
+<li><a href="../docs/unlock.html">Free and Unlock</a></li>
 <li><a href="../docs/connect.html">Connect</a></li>
 <li><a href="../docs/live.html">Live</a></li>
 <li><a href="../docs/scrub.html">Scrub</a></li>
@@ -43,6 +44,7 @@
 <li><a href="../docs/sidecar.html">Sidecar</a></li>
 <li><a href="../docs/mac.html">Mac</a></li>
 <li><a href="../docs/mac-theater.html">Mac Theater</a></li>
+<li><a href="../docs/sound.html">Sound</a></li>
 <li class="here"><a href="../docs/settings.html" aria-current="page">Settings</a></li>
 <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
 </ul>
@@ -66,7 +68,10 @@
 </details>
 <p>Every settings screen, in the order the app lists them.</p>
 <p>On iPhone and iPad the root is a list: Alerts, Alert History, Server,
-Appearance &amp; Display, Scrub, Storage, About. On Mac the same material is
+Appearance &amp; Display, Scrub, Storage, About. While the paid features are
+locked on a server with Marcellus, Alert History and Scrub are hidden, the
+Alerts page shows an <strong>Unlock</strong> card, and a line at the bottom says what
+<a href="unlock.html">Elsinore Unlock</a> adds. On Mac the same material is
 split into tabs: General, Server, Appearance &amp; Display, Alerts, Alert
 History, Storage, Scrub Feel, About.</p>
 <h2 id="alerts">Alerts</h2>
@@ -160,6 +165,14 @@ silence it.</p>
 <td>The same credentials form as onboarding.</td>
 </tr>
 <tr>
+<td>Home address (optional)</td>
+<td>A second address for the same server, used instead of the main address when it answers on Wi-Fi. Same sign-in. See <a href="connect.html#home-and-away-addresses">Home and away addresses</a>.</td>
+</tr>
+<tr>
+<td>Connected through</td>
+<td>Whether the app is using the Home address or the Main address right now.</td>
+</tr>
+<tr>
 <td>Save settings</td>
 <td>Commits the form, switching servers if you changed the address.</td>
 </tr>
@@ -178,6 +191,10 @@ silence it.</p>
 <tr>
 <td>Copy live diagnostics</td>
 <td>On the Connection Doctor page, under Live video diagnostics: copies the record of when the camera page's live picture was switched on and off, to share with support. Clear empties it.</td>
+</tr>
+<tr>
+<td>Exports on server</td>
+<td>Lists the clips Frigate is holding as exports: thumbnail, name, camera, when it was made and how long it is. Tap to play. Swipe or press and hold for Rename, Save to Photos, Save to Files, Share and Delete; Edit selects several to delete (the confirmation says how many), and More deletes everything Elsinore made in one go. Delete and Rename need a Frigate admin account; a viewer account sees the list and the reason. Also reachable from the export progress sheet.</td>
 </tr>
 <tr>
 <td>Disconnect server</td>
@@ -208,8 +225,16 @@ silence it.</p>
 <td>How many grid tiles stream live video at once. Auto is four on iPhone, six on iPad.</td>
 </tr>
 <tr>
+<td>Live grid</td>
+<td>iPhone only: Automatic (two across) or One camera wide (stacked full width).</td>
+</tr>
+<tr>
 <td>Time format</td>
 <td>How the scrubber writes times.</td>
+</tr>
+<tr>
+<td>Tab bar</td>
+<td>Default, or Minimal. Minimal keeps Live, Search and Settings in the bar. Scrub and Review still open from cards and links.</td>
 </tr>
 </tbody>
 </table>
@@ -239,13 +264,12 @@ silence it.</p>
 <td>The reel's gain-curve sliders.</td>
 </tr>
 <tr>
-<td>Hide event controls after</td>
-<td>When a camera's newest event is older than this, hide its Previous/Next chips and event card. 1, 3, 5, 7, 14, or 30 days, or Never; the default is 5 days.</td>
+<td>Path</td>
+<td>Draws each tracked object's trail, box and icon on recorded video while the reel is still. On by default. See <a href="scrub.html#the-controls-shade">Scrub</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>On Mac there is no Scrub tab; Scrub Feel is its own tab, and the Hide event
-controls setting is not offered there.</p>
+<p>On Mac there is no Scrub tab; Scrub Feel is its own tab.</p>
 <p>Debug builds also carry a Developer Labs section with theme, haptics, and
 reel-drive tuning. It is not in a release build.</p>
 <h2 id="storage">Storage</h2>
@@ -258,6 +282,9 @@ shares a diagnostics file); <strong>Setup guide</strong>; links to the Website, 
 and <a href="../privacy.html">Privacy Policy</a>; and <strong>Reset app…</strong>, last: it forgets
 the server, all settings, and zone classifications, and returns to the
 welcome screen. Confirms first.</p>
+<p>On iPhone and iPad, a separate <strong>Unlock</strong> section sits under the version row.
+It shows <strong>Elsinore Unlock</strong> (its price, or "Unlocked" and why) and
+<strong>Restore Purchases</strong>. See <a href="unlock.html">Free and Unlock</a>.</p>
 <h2 id="mac-only-tabs">Mac-only tabs</h2>
 <table>
 <thead>
@@ -283,7 +310,7 @@ searchable) live under Server in the main window's sidebar, as does
 Help › Guide.</p>
 <p>See <a href="mac.html">Elsinore on Mac</a>.</p>
 <footer class="pagefoot">
-<p>Last updated: November 13, 2026</p>
+<p>Last updated: December 16, 2026</p>
 <p>Elsinore is not affiliated with the Frigate project. Contact:
 <a href="mailto:helicopterrun@gmail.com">helicopterrun@gmail.com</a></p>
 <p><a href="../index.html">Home</a> &middot; <a href="../support.html">Support</a> &middot;

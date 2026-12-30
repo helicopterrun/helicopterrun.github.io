@@ -33,6 +33,7 @@
 <p class="nav-h">Docs</p><ul>
 <li><a href="../docs/index.html">Overview</a></li>
 <li><a href="../docs/getting-started.html">Getting started</a></li>
+<li><a href="../docs/unlock.html">Free and Unlock</a></li>
 <li><a href="../docs/connect.html">Connect</a></li>
 <li><a href="../docs/live.html">Live</a></li>
 <li><a href="../docs/scrub.html">Scrub</a></li>
@@ -43,6 +44,7 @@
 <li><a href="../docs/sidecar.html">Sidecar</a></li>
 <li><a href="../docs/mac.html">Mac</a></li>
 <li><a href="../docs/mac-theater.html">Mac Theater</a></li>
+<li><a href="../docs/sound.html">Sound</a></li>
 <li><a href="../docs/settings.html">Settings</a></li>
 <li class="here"><a href="../docs/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
 </ul>
@@ -67,7 +69,7 @@
 </li>
 <li><a href="#scrub">Scrub</a><ul>
 <li><a href="#the-reel-is-empty-or-will-not-preview">The reel is empty or will not preview</a></li>
-<li><a href="#previous-and-next-chips-have-disappeared-on-a-camera">Previous and Next chips have disappeared on a camera</a></li>
+<li><a href="#a-camera-shows-bars-of-movement-instead-of-events">A camera shows bars of movement instead of events</a></li>
 <li><a href="#export-fails">Export fails</a></li>
 </ul>
 </li>
@@ -94,15 +96,18 @@ Settings › Server › <strong>Connection Doctor</strong>.</p>
 <h3 id="cannot-connect-or-login-fails">Cannot connect, or login fails</h3>
 <p>Check the server URL including the port, and that this device can reach it.
 (A browser opening the address is not proof: a browser lets you click past a
-certificate warning and the app does not.) Then run the
+certificate warning, and Elsinore only trusts a certificate you have reviewed.) Then run the
 <a href="connect.html#connection-doctor">Connection Doctor</a>, which walks the chain
 and names the rung that broke.</p>
 <p>Common causes it distinguishes for you:</p>
 <ul>
 <li>The address does not parse, or App Transport Security will refuse it.</li>
 <li>The server's certificate is not trusted. A stock Frigate's own certificate
-  is self-signed and falls here; see
+  is self-signed and falls here. On your home network Elsinore offers
+  <strong>Review Certificate…</strong> so you can trust it; see
   <a href="connect.html#stock-frigate-and-https">Stock Frigate and HTTPS</a>.</li>
+<li>The server's certificate has changed since you trusted it. Elsinore blocks
+  the connection until you review the new certificate in Settings › Server.</li>
 <li>The port expects https:// but the address says http://. Same section.</li>
 <li>The hostname does not resolve. For a <code>.ts.net</code> name this usually means
   Tailscale is not connected on this device.</li>
@@ -151,10 +156,10 @@ actually writes its recordings, the strips come back empty. Check those
 paths in the sidecar config and look at <code>/healthz</code>.</p>
 <p>Against bare Frigate, with no sidecar, the reel works but has no
 pre-rendered previews, so it will not feel fluid.</p>
-<h3 id="previous-and-next-chips-have-disappeared-on-a-camera">Previous and Next chips have disappeared on a camera</h3>
-<p>That camera's newest event is older than the threshold in Settings ›
-Scrub › <strong>Hide event controls after</strong> (default 5 days). Raise it, or set it
-to Never.</p>
+<h3 id="a-camera-shows-bars-of-movement-instead-of-events">A camera shows bars of movement instead of events</h3>
+<p>Object detection is turned off for that camera in Frigate (or it has no
+events at all), so there are no events to step through. The bars show how
+much moved over the last six hours; tap one to go there.</p>
 <h3 id="export-fails">Export fails</h3>
 <p>Export writes to Photos, so it needs add-only Photos permission. If that was
 denied, the app says so and offers to open Settings.</p>
@@ -221,7 +226,7 @@ corrections. See
 transcript (Copy report), the live diagnostics if live video is the problem,
 and your app, Frigate, and sidecar versions.</p>
 <footer class="pagefoot">
-<p>Last updated: November 18, 2026</p>
+<p>Last updated: November 22, 2026</p>
 <p>Elsinore is not affiliated with the Frigate project. Contact:
 <a href="mailto:helicopterrun@gmail.com">helicopterrun@gmail.com</a></p>
 <p><a href="../index.html">Home</a> &middot; <a href="../support.html">Support</a> &middot;
