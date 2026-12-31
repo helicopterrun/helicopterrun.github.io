@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sound on Mac — Elsinore</title>
-<meta name="description" content="The Mac Sound window: reading the spectrogram, boxing one sound, hearing it on its own, labelling, cleaning up, exporting, keeping recordings, and the keyboard shortcuts.">
+<meta name="description" content="The Mac Sound window: reading the spectrogram, playing a recording, selecting one sound, hearing it on its own, slowing it down, gain, labelling, cleaning up, finding more, keeping, exporting, and the keyboard shortcuts.">
 <link rel="stylesheet" href="../site.css">
 </head>
 <body class="doc">
@@ -55,140 +55,551 @@
 <details class="toc" open><summary>On this page</summary><div class="toc">
 <ul>
 <li><a href="#reading-the-picture">Reading the picture</a></li>
-<li><a href="#zoom-in-on-the-calls">Zoom in on the calls</a></li>
-<li><a href="#make-faint-sounds-stand-out">Make faint sounds stand out</a></li>
-<li><a href="#draw-a-box-around-one-call">Draw a box around one call</a></li>
+<li><a href="#play-it">Play it</a></li>
+<li><a href="#select-a-call">Select a call</a></li>
 <li><a href="#hear-just-that-sound">Hear just that sound</a></li>
+<li><a href="#slow-it-down">Slow it down</a></li>
+<li><a href="#hear-faint-sounds-with-gain">Hear faint sounds with Gain</a></li>
 <li><a href="#the-numbers">The numbers</a></li>
 <li><a href="#name-it">Name it</a></li>
-<li><a href="#clean-up-the-background">Clean up the background</a></li>
-<li><a href="#save-it">Save it</a></li>
+<li><a href="#clean-up-the-background">Clean up the background</a><ul>
+<li><a href="#compare-before-and-after">Compare before and after</a></li>
+</ul>
+</li>
+<li><a href="#find-more-like-this">Find more like this</a></li>
 <li><a href="#keep-a-recording">Keep a recording</a></li>
+<li><a href="#save-it">Save it</a><ul>
+<li><a href="#share-a-call">Share a call</a></li>
+<li><a href="#what-a-file-says-about-itself">What a file says about itself</a></li>
+<li><a href="#the-station">The station</a></li>
+<li><a href="#the-selection-table">The selection table</a></li>
+</ul>
+</li>
 <li><a href="#finding-sounds">Finding sounds</a></li>
+<li><a href="#zoom-and-contrast">Zoom and contrast</a><ul>
+<li><a href="#contrast">Contrast</a></li>
+<li><a href="#the-waveform">The waveform</a></li>
+</ul>
+</li>
+<li><a href="#when-a-recording-will-not-open">When a recording will not open</a></li>
 <li><a href="#keyboard-shortcuts">Keyboard shortcuts</a></li>
 </ul>
 </div>
 </details>
 <p>Sound is a Mac window for looking at what a camera's microphone heard. It
-shows a recording as a picture, lets you box one sound, play it on its own,
+shows a recording as a picture, lets you select one sound, play it on its own,
 measure it, name it, quiet the background, and save it as an audio file. It
 needs the <a href="sidecar.html">Marcellus sidecar</a> with a microphone source, such as
-the wildlife camera; <strong>Window &gt; Sound</strong> is dimmed when there is none.</p>
+the wildlife camera. When the server has one, a <strong>Sound</strong> button appears at
+the end of the row of sections at the top of the main window. <strong>Window &gt; Sound</strong>
+opens it too, and is dimmed when there is none.</p>
 <p>This page follows the order of the guided tour in <strong>Help &gt; Tutorials</strong>, in
 builds that include it. The tour runs on a sample recording, so nothing of
-yours changes while you take it.</p>
+yours changes while you take it. It has 17 steps and takes about four minutes.
+The last step before the end, zoom and contrast, is optional.</p>
 <p>To start it, choose <strong>Help &gt; Tutorials</strong> and pick the tour. The first time you
 open the Sound window, a card also offers it: press <strong>Take the tour</strong>, or
 <strong>Not now</strong> to skip it. <strong>Show offer again</strong> in the Tutorials window brings
 that card back.</p>
-<p><img alt="The Sound window on the sample recording, zoomed in on the bird calls. One call is boxed and numbered 1, the Selection numbers in the right-hand column and the Selections table under the picture both list it, and the Species field reads Sample bird." class="shot-wide" src="../img/sound-tour-overview.jpg" /></p>
+<p><img alt="The Sound window on the sample recording, zoomed in on the bird calls. One call is selected and numbered 1. The Selection section of the right-hand column lists its begin, end, duration, band and level, and the Selections table under the picture lists it too." class="shot-wide" src="../img/sound-tour-overview.jpg" /></p>
 <h2 id="reading-the-picture">Reading the picture</h2>
 <p>The big picture is a spectrogram. <strong>Time runs left to right</strong> and <strong>pitch runs
 bottom to top</strong>, in hertz (Hz): the higher the number, the higher the note.
 <strong>Brighter means louder.</strong> A bird call shows as a bright mark, a steady hum as
 a thin line that runs the whole way across, and wind as a haze.</p>
 <p>Scroll to pan, and pinch or Command-scroll to zoom. A click moves the playhead.</p>
-<p><img alt="Step 2 of the tour, Reading the picture, over the whole 20-second sample. Pitch is labelled in kilohertz up the left edge, time along the bottom, and about two dozen bright bird calls sit between the 2 and 4 kHz marks, above a thin hum line." class="shot-wide" src="../img/sound-tour-picture.jpg" /></p>
-<h2 id="zoom-in-on-the-calls">Zoom in on the calls</h2>
-<p>The plus and minus buttons at the left of the toolbar zoom in and out around
-the middle of what you see, and <strong>Fit</strong> shows the whole recording. The number
-beside them is how many seconds the picture spans.</p>
-<p>The second toolbar row sets how the picture is made: the analysis window
-(short windows show timing, long ones show pitch), the lowest and highest
-pitch drawn, and whether the time axis counts from the start or shows the
-clock.</p>
-<h2 id="make-faint-sounds-stand-out">Make faint sounds stand out</h2>
-<p><strong>Contrast</strong> has two sliders. The left one is the floor: anything quieter than
-it draws black. The right one is the ceiling: anything louder draws as bright
-as it can be. Raise the floor to hide faint noise; lower the ceiling to lift a
-quiet call. <strong>Reset</strong> returns to the contrast the recording suggested. The
-colour map (Magma, Viridis or Grey), a linear or log pitch axis, and Hum
-lines (known machine hum, drawn as thin guides) sit beside it.</p>
-<p><img alt="Step 4 of the tour, Make faint sounds stand out. The two contrast sliders are outlined in the toolbar, and the picture is zoomed in on the calls between 0:06 and 0:12." class="shot-wide" src="../img/sound-tour-contrast.jpg" /></p>
-<h2 id="draw-a-box-around-one-call">Draw a box around one call</h2>
-<p>Press on the picture and drag. The rectangle you draw is a <strong>box</strong>: a stretch
-of time and a band of pitch. Everything below, such as playing, measuring,
-naming and exporting, works on the selected box.</p>
-<p>Drag a box to move it, drag its handles to resize it, and press Delete to
-remove it. Every box in the recording is also listed in the table under the
-picture; click a row to select the box and scroll to it. Undo and Redo work on
-boxes and labels.</p>
+<p>One line of small text under the picture reminds you of this. With nothing
+selected it says how to select a sound and move around. With a selection chosen
+it says how to play, resize and delete it. To hide it, choose <strong>View &gt; Show
+Hints</strong>. The choice is remembered.</p>
+<p>The picture keeps at least 240 points of height, so it never shrinks to a
+sliver. The <strong>Selections</strong> table under it sits in a split: drag the thin handle
+above the table to make it taller or shorter, drag it all the way down (or press
+the table's heading) to fold it away, and the window remembers where you left it.</p>
+<p><img alt="Step 2 of the tour, Reading the picture, over the whole 20-second sample. The picture is outlined. Pitch is labelled in kilohertz up the left edge, time along the bottom, and about two dozen bright bird calls sit between roughly 1 and 4 kHz, above a thin horizontal hum line. The rest of the window is dimmed by the tour." class="shot-wide" src="../img/sound-tour-picture.jpg" /></p>
+<h2 id="play-it">Play it</h2>
+<p>The <strong>Play</strong> button is at the left of the top toolbar row, after the zoom
+buttons. Press it to hear the whole recording from the playhead, and press it
+again to pause. <strong>Space</strong> does the same when no button or text field has the
+keyboard. A click on the picture moves the playhead, and <strong>Sound &gt; Play</strong> is the
+menu form of the button.</p>
+<p>The level meter at the right of the row shows what you hear. <strong>Keep</strong> is the last
+button on that row, and the other controls on it are covered below in the order
+the tour teaches them: speed, gain, and Original | Cleaned | Removed.</p>
+<p><img alt="Step 3 of the tour, Play it. The Play button is outlined in the top toolbar row, between the zoom buttons and the speed control. The tour dims the rest of the window and its card sits below the button." class="shot-wide" src="../img/sound-tour-play.jpg" /></p>
+<h2 id="select-a-call">Select a call</h2>
+<p>Press on the picture and drag. The rectangle you drag out is a <strong>selection</strong>: a
+stretch of time and a band of pitch. Everything below, such as playing,
+measuring, naming and exporting, works on the selected selection. If the calls
+look small, zoom in first (see Zoom and contrast, near the end of this page).</p>
+<p>Drag a selection to move it, drag its handles to resize it, and press Delete to
+remove it (the picture needs the keyboard for the Delete key; the trash button in
+the Selection section and <strong>Edit &gt; Delete Selection</strong> work from anywhere). Every
+selection in the recording is also listed in the table under the picture; click a
+row to select it and scroll to it. Undo and Redo work on selections and labels.</p>
 <h2 id="hear-just-that-sound">Hear just that sound</h2>
 <p>In the <strong>Isolate</strong> section, <strong>Play selection</strong> plays only the time inside the
-box. <strong>Loop</strong> repeats it. <strong>Band only</strong> also removes every pitch outside the
-box, and dims those parts of the picture, so you hear just that band.</p>
-<p><img alt="Step 6 of the tour, Hear just that sound. A small box is drawn around one bird call, and the Play selection button in the right-hand column is outlined." class="shot-wide" src="../img/sound-tour-box.jpg" /></p>
-<p>The transport in the toolbar plays the whole recording. <strong>Space</strong> plays and
-pauses, a speed control offers 1x, 0.5x and 0.25x, and <strong>Boost</strong> raises the
-level of the selected box, or of what is on screen, for listening only.</p>
+selection. <strong>Loop</strong> repeats it. <strong>Band only</strong> also removes every pitch outside
+the selection, and dims those parts of the picture, so you hear just that band.</p>
+<p><img alt="Step 5 of the tour, Hear just that sound. A small selection numbered 1 is drawn around one bird call, and the Play selection button in the right-hand column is outlined." class="shot-wide" src="../img/sound-tour-box.jpg" /></p>
+<h2 id="slow-it-down">Slow it down</h2>
+<p>The speed control in the top toolbar row offers 1x, 0.5x and 0.25x. Next to it,
+<strong>Lower pitch</strong> plays slow speeds slower and lower in pitch, like a tape.
+<strong>Same pitch</strong> keeps the pitch where it was.</p>
+<h2 id="hear-faint-sounds-with-gain">Hear faint sounds with Gain</h2>
+<p><strong>Gain</strong> makes playback louder so faint sounds can be heard. Drag the slider
+from 0 to +48 dB, or press <strong>Auto</strong> to let the tool choose, raising the
+selection, or what is on screen, to about -20 dBFS. Gain is limited so it cannot
+clip. It is for listening only: it never changes the picture, the measurements,
+a Share, or an export. The level meter shows what you hear, so it rises with the
+gain. Moving the slider while Auto is on turns Auto off and starts from the gain
+Auto was using. Your setting is remembered.</p>
+<p><img alt="Step 7 of the tour, Hear faint sounds. The Gain slider is outlined in the top toolbar row, with its value, 0 dB, the Auto button and the Keep button to its right. The tour card below explains Gain." class="shot-wide" src="../img/sound-tour-gain.jpg" /></p>
+<p>When a row is too wide for the window, the controls that matter least move into
+a <strong>More</strong> menu (the three dots) at the end of the row, and everything in it
+works the same. Nothing is cut off or drawn blank. Row one gives up the level
+meter first, then the slow playback mode, Gain, the speed, Keep, and last
+Original | Cleaned | Removed. Row two gives up Clock time first, then Hum lines,
+Waveform, the colour map, the pitch axis, the frequency range, and last Contrast.
+Gain in the More menu has Auto and a short list of steps.</p>
+<p><img alt="The toolbar at the narrowest window width. Play, the zoom buttons, Original, Cleaned and Removed, and Keep stay on the top row. The speed and Gain have moved behind the More button (three dots) at the end of the row, and the second row has its own More button." class="shot-wide" src="../img/sound-toolbar-narrow.jpg" /></p>
 <h2 id="the-numbers">The numbers</h2>
-<p>The <strong>Selection</strong> section measures the box:</p>
+<p>The <strong>Selection</strong> section measures the selection. Each section of the
+right-hand column folds up when you press its heading, and remembers whether you
+left it open. The Selection section shows the short list first: Begin, End,
+Duration, Low, High, Peak frequency and Band level, and Clipped when it applies.
+A small plot under them draws the selection's spectrum over its band, with thin
+marks at the peak, the 5% and 95% frequencies and the centre. <strong>More
+measurements</strong> opens the rest. While a number is being worked out it reads
+<strong>Measuring…</strong>.</p>
 <ul>
-<li><strong>Begin, End and Duration</strong> of the box.</li>
+<li><strong>Begin, End and Duration</strong> of the selection.</li>
 <li><strong>Low and High</strong>: its band, in hertz.</li>
-<li><strong>Peak frequency</strong>: the single strongest pitch inside it.</li>
-<li><strong>Centre frequency</strong>: the pitch that splits the box's energy in half.</li>
+</ul>
+<p><strong>Begin, End, Low and High are fields you can type into.</strong> Type a time as it
+shows (1:05.250) or as plain seconds (65.25), and a frequency in hertz or
+kilohertz (850, 2.3 kHz or 2.3k). Press Return, or click away, to set it.
+Escape puts the old number back, and so does text that cannot be read. A value
+outside the recording or the pitch range is brought back inside it, and the
+selection never gets shorter than 0.02 s or narrower than 50 Hz. Each change is
+one step in Edit &gt; Undo, the same as dragging an edge.</p>
+<ul>
+<li><strong>Peak frequency</strong>: the single strongest pitch inside it. If the strongest
+  point is the bottom edge of the band and the sound really lies lower, it reads
+  <strong>below band</strong> instead of a made-up pitch.</li>
+<li><strong>Centre frequency</strong>: the pitch that splits the selection's energy in half.</li>
 <li><strong>5% and 95% frequency</strong> and <strong>90% bandwidth</strong>: the pitches under which 5% and
   95% of the energy lies, and the width between them, where most of the sound is.</li>
-<li><strong>Delta time</strong>: the length of the box, in seconds.</li>
-<li><strong>Band level</strong> and <strong>RMS</strong>: how loud it is, in dBFS (0 is the loudest the file
-  can hold, so quieter sounds are negative).</li>
+<li><strong>Duration 90%</strong>: the time between the point where 5% of the energy has passed
+  and the point where 95% has. It does not depend on how loosely you drew the
+  edges.</li>
+<li><strong>Peak time</strong>: when the loudest moment happens, as a time in the recording and
+  as an offset from the start of the selection.</li>
+<li><strong>Max power</strong>: the loudest cell of the picture inside the selection, in dB on
+  the picture's own scale, where a full-scale tone centred on a pitch bin reads 0.</li>
+<li><strong>SNR</strong>: how far the selection's level stands above the noise, in dB. It shows
+  once you have used <strong>Learn noise from a quiet region</strong>; before that it reads a dash.</li>
+<li><strong>Band level</strong> and <strong>RMS level (whole band)</strong>: how loud it is, in dBFS (see
+  <strong>Levels</strong> below). <strong>Band level</strong> counts only the selection's band; <strong>RMS
+  level</strong> counts the whole range of pitch.</li>
+<li><strong>Clipped</strong>: in red, only when the selection has samples stuck at full scale.</li>
 </ul>
+<p><strong>Levels.</strong> Every level on this page, in the inspector, on the colour bar and
+in the exported table is in dBFS, decibels against a full-scale tone. 0 dBFS is
+a full-scale tone, so a clipped wave can read a little above 0. Quieter sounds
+are negative numbers.</p>
+<p>The frequency numbers add up short slices of the selection, so every moment
+counts the same. A call near an edge counts as much as one in the middle, and a
+sweep reads its true spread. The slices are about 43 ms long, so a steady tone
+reads a few tens of hertz wide, not a hairline.</p>
 <p>Frequencies are measured from 20 Hz up, so a steady offset or rumble below that
 does not move them, and the levels have the steady offset removed.</p>
+<p>Clipping is counted as samples that sit in a run of two or more at full scale. A
+single sample that touches full scale is a normal peak and is not counted. The
+<strong>Recording</strong> section shows the same red <strong>Clipped</strong> line under Peak level for
+the whole recording.</p>
+<p>All of these numbers describe the original audio, even while you are looking at
+Cleaned or Removed. The inspector says so under the numbers.</p>
 <h2 id="name-it">Name it</h2>
 <p>The label under the numbers has a <strong>Species</strong> field, a <strong>Call type</strong>, a
-<strong>Certainty</strong>, and <strong>Notes</strong>. Type a species and press Return; the names you
-use are remembered and offered as suggestions, and the arrow beside the field
-lists them with an Unknown choice. With a box selected, the keys <strong>1 to 9</strong>
-apply the nine most recently used species. Labels are saved with the box and
+<strong>How sure</strong>, a <strong>Count</strong>, an <strong>Analyst</strong>, and <strong>Notes</strong>. Type a species and press
+Return. The field completes from the species this camera has used, in your labels
+and kept recordings, and from the names on its sightings; the arrow beside the
+field lists them with an Unknown choice. Type "robin" when "Robin" is already
+there and the label keeps "Robin", so the two never count as two species.
+<strong>Call type</strong> offers Song, Call, Alarm, Flight call, Drumming and Other. <strong>Add a call type…</strong>
+lets you add a call type of your own; it is remembered for this camera and offered
+on every selection after that. <strong>Count</strong> is a whole number of 1 or more, and is
+optional. <strong>Analyst</strong> is optional too, and when you leave it empty the files use
+the recordist from the Station. <strong>Not sure? Get help identifying</strong> explains
+that Merlin Sound ID or iNaturalist can suggest a species from a short
+recording, and offers <strong>Export a clip to share</strong>, which saves the selection with
+a second of audio on each side as an M4A. Nothing is uploaded and no web page is
+opened for you. With a selection chosen, the keys <strong>1 to 9</strong>
+apply the nine most recently used species. Labels are saved with the selection and
 travel with it into an export's selection table.</p>
-<p><img alt="Step 8 of the tour, Name it. The right-hand column shows the box's begin, end, duration and band in hertz, with Sample bird typed into the Species field." class="shot-column" src="../img/sound-tour-name.png" /></p>
+<p><img alt="Step 8 of the tour, Name it. The Selection section of the right-hand column is outlined. It shows the selection's begin, end, duration and band, its peak frequency and band level with a small spectrum plot, and the Species field reading Sample bird, with Call type, How sure, Count, Analyst and Notes below it." class="shot-column" src="../img/sound-tour-name.jpg" /></p>
 <h2 id="clean-up-the-background">Clean up the background</h2>
 <p>The <strong>Clean up</strong> section makes a cleaned copy and leaves the original alone.</p>
 <ul>
-<li><strong>De-rumble</strong> removes low rumble below a cutoff you choose.</li>
-<li><strong>Noise reduction</strong> takes steady background noise out; its slider sets how
-  much.</li>
-<li><strong>Learn noise</strong> takes the selected box's stretch of time as a sample of the
-  noise to remove, instead of finding it automatically; <strong>Clear</strong> goes back
-  to automatic.</li>
+<li><strong>Noise reduction</strong> quiets steady hiss; its slider sets how much, and shows
+  the most it lowers a sound, such as "50 %, up to 12 dB". It does not remove a
+  hum. A steady tone that is there the whole recording counts as noise to the
+  automatic profile, so learn the noise from a quiet region when that matters.</li>
+<li><strong>Remove hum lines</strong> takes out each hum line the camera found (the ones listed
+  under Hum lines in the inspector), and only those. It is off and greyed out
+  when the camera found no hum lines in the recording, as on the tour's sample.</li>
+<li><strong>De-rumble</strong> removes low rumble below a cutoff you choose: 40, 80, 120 or 150 Hz.</li>
+<li><strong>Learn noise from a quiet region</strong> takes the selection's stretch of time as a
+  sample of the noise to remove, instead of finding it automatically; <strong>Clear</strong>
+  goes back to automatic. This button is at the top of the section.</li>
 </ul>
+<p><img alt="The Clean up section of the right-hand column. Noise reduction is set to 50 percent, up to 12 dB. Remove hum lines is ticked, with a line under it saying it takes out each hum line the camera found, and only those. De-rumble is off, with its four cutoffs dimmed below it." class="shot-column" src="../img/sound-cleanup-hum.jpg" /></p>
+<h3 id="compare-before-and-after">Compare before and after</h3>
 <p>When the cleaned copy is ready, the <strong>Original / Cleaned / Removed</strong> switch in
 the toolbar lights up. Cleaned is the result, and Removed is everything the
 clean-up took out, so you can hear whether it took out any of the sound you
 wanted. The switch changes both what you see and what you hear, and keeps the
 playhead where it was. <strong>Backslash</strong> flips between Original and Cleaned, and
-<strong>R</strong> shows Removed.</p>
-<p><img alt="Step 10 of the tour, Compare before and after. The Original, Cleaned and Removed switch is outlined in the toolbar, Cleaned is chosen, and a Cleaned badge sits in the corner of the picture." class="shot-wide" src="../img/sound-tour-compare.jpg" /></p>
+<strong>R</strong> shows Removed. Under the switch, a small line says why it is dimmed when it
+is: turn on Noise reduction or De-rumble to compare.</p>
+<p><img alt="Step 10 of the tour, Compare before and after. The Original, Cleaned and Removed switch is outlined in the toolbar with Cleaned chosen, and a Cleaned badge sits in the corner of the picture." class="shot-wide" src="../img/sound-tour-compare.jpg" /></p>
+<h2 id="find-more-like-this">Find more like this</h2>
+<p>Once you have drawn a selection around one call, the app can look for more
+sounds like it in the recording that is open. Select it, then press <strong>Find more
+like this</strong> in the Selection section, or choose <strong>Sound, Find More Like This</strong>
+(Control-Command-M).</p>
+<p>It watches the same band of frequencies as your selection and looks for
+stretches that are louder than the background there. Each match has to last
+about as long as your selection, give or take. It only searches the open
+recording. It never names anything, and it never fills in a label.</p>
+<p>The matches show on the picture as green dashed outlines with no number. A bar
+under the picture says how many there are. <strong>Previous</strong> and <strong>Next</strong> move
+between them and scroll the picture to each one. <strong>Accept</strong> (Return) turns the
+current match into a selection, numbered like any other and with no label.
+<strong>Reject</strong> (Delete) drops it. <strong>Accept All</strong> turns every match into a
+selection, and <strong>Dismiss</strong> closes the bar and throws the rest away. While the
+bar is showing, Return and Delete act on the matches, not on your selections.</p>
+<p>The minus and plus buttons make the search less or more sensitive. Plus finds
+more, and some of them will be wrong. If nothing turns up, the bar says so. Try
+a wider selection, or raise the sensitivity. Matches are not saved, exported or
+measured until you accept them.</p>
+<p><img alt="The review bar under the picture after Find more like this. Possible matches are drawn as dashed outlines over the calls, the bar reads 1 of 25 possible matches, and it has Previous and Next arrows, Accept, Reject, Accept All, Dismiss and the less and more sensitive buttons." class="shot-wide" src="../img/sound-find-more.jpg" /></p>
+<h2 id="keep-a-recording">Keep a recording</h2>
+<p>A camera deletes its microphone audio after about 48 hours (the history) or after
+a while (sightings; the camera decides how long). <strong>Keep this recording</strong>, at the
+top of the Recording section in the right-hand column, <strong>Keep</strong> in the toolbar
+and <strong>File &gt; Keep Recording</strong> (Command-K) copy the original audio onto this
+Mac, untouched, with its selections, labels and a notes field. Kept recordings are
+listed on the left under <strong>Kept</strong>, above the sightings, open without a server, and stay until you
+remove them. Nothing is ever kept, or deleted, automatically. While a recording
+is not kept, the column says roughly when the camera deletes a history window
+("in about 5 hours", or "soon" under an hour); for a sighting it only says that
+the camera deletes sightings after a while. The first time you give a selection on such a
+recording a species, a small banner asks whether to keep it; <strong>Not now</strong> closes
+it and it is not asked again for that recording.</p>
+<p>The Kept folder is complete on its own. Next to each audio file is a small
+record with everything you added: your selections, and for each one its
+species, call type, certainty, count, analyst and notes, and the station. The record also holds the stretches
+the camera did not record, so the gap stripes and the gap notes in exports
+still appear. Every edit you make afterwards is saved in the record too. Copy
+the folder to another Mac or into a backup and nothing is lost.</p>
+<p>Each row in the list is named from its labels. It shows up to two species, then
+"+3 more", then how many selections it holds, for example "Song Thrush, Robin
+· 3 selections". With no labels it keeps the camera name and time. The line
+under it is the date and time in your own zone. To use your own name,
+right-click a row and choose <strong>Rename</strong>. Leave the name empty to go back to the
+automatic one. The same menu has <strong>Show in Finder</strong> and <strong>Remove</strong>.</p>
+<p><img alt="The Kept section at the top of the left-hand list, with three kept recordings. Each row is named from its labels or its camera and time, and shows the date it was kept and its length." class="shot-column" src="../img/sound-kept-list.jpg" /></p>
 <h2 id="save-it">Save it</h2>
-<p><strong>Export</strong> saves audio. Choose <strong>Selected box</strong> (with 0, 0.5, 1 or 2 seconds of
-real audio before and after) or the <strong>Whole recording</strong>, then how it is
-processed: untouched, band only, cleaned, or cleaned and band only. You can
-normalise to -3 dB, avoid clipping, and write the box table beside the audio
-as a text file. The formats are WAV, FLAC, WAV with 32-bit float samples (which
-never clips) and AAC in an M4A file, which is lossy and suits sites such as
-iNaturalist.</p>
+<p><strong>Export</strong> saves audio. Choose <strong>This selection</strong> (with 0, 0.5, 1 or 2 seconds of
+real audio before and after), the <strong>Whole recording</strong>, or <strong>Every selection</strong>,
+then how it is processed: untouched, band only, cleaned, or cleaned and band
+only. You can normalise to -3 dB, avoid clipping, and write the selection table
+beside the audio as a text file. A processed or normalised file has any DC offset (a steady shift of
+the whole waveform) taken out first, so normalising measures the real peak, and
+the description says so. Untouched audio is written exactly as it is. The formats are WAV, FLAC, WAV with 32-bit
+float samples (which never clips) and AAC in an M4A file, which is lossy and
+suits sites such as iNaturalist.</p>
+<p><strong>Every selection</strong> asks for a folder once. It writes one file for each
+selection, named with its number and species, and one selection table that
+lists them all. In that table the times are in the recording, and the Begin
+File column names each clip.</p>
 <p>Archives such as Macaulay Library and eBird want untouched, unfiltered audio, so
 Export warns when you have chosen cleaned or band-only. <strong>File &gt; Export
 Selection</strong> (Command-E) starts the same export.</p>
-<h2 id="keep-a-recording">Keep a recording</h2>
-<p>A camera deletes its microphone audio after about 48 hours (the history) or a
-week (sightings). <strong>Keep this recording</strong> copies the original audio onto this
-Mac, untouched, with its boxes, labels and a notes field. Kept recordings are
-listed on the left under <strong>Kept</strong>, open without a server, and stay until you
-remove them. Nothing is ever kept, or deleted, automatically.</p>
+<h3 id="share-a-call">Share a call</h3>
+<p>To send one call to someone, select it and choose <strong>Share</strong> in the Export
+section, or <strong>File &gt; Share Selection</strong> (Command-Shift-E). Sound makes a small M4A
+of the selection with 1 second of audio either side (less at the start or end of
+the recording, and never across a stretch where the camera recorded nothing),
+then offers the system share menu: Messages, Mail, AirDrop and the rest. It uses
+the audio you are listening to, cleaned when Cleaned is on and the original
+otherwise. Band only and the listening gain are not applied, but the level is
+raised to about -3 dB so a faint call can be heard, and the description says so.
+The file lives in a temporary folder that is emptied when you close the window.
+Export is unchanged and still saves untouched audio with no padding unless you
+choose otherwise.</p>
+<h3 id="what-a-file-says-about-itself">What a file says about itself</h3>
+<p>Every file carries a description, so it still makes sense after it leaves the
+app. It starts with what was done to the audio. Then it gives the label
+(species, call type, certainty and notes), the selection, the source, and any
+stretch where the camera recorded nothing, such as "no audio recorded 16.0-18.0
+s of the recording".</p>
+<ul>
+<li><strong>Untouched</strong> means the recording's own samples. A stereo source is always
+  mixed down to mono when it opens, so its files say "untouched apart from being
+  mixed to mono from 2 channels".</li>
+<li>Each step is named for what it is: de-rumble with its cutoff, noise reduction
+  with its amount and the noise it learned from, band-limited with its range,
+  and normalising with its gain.</li>
+<li>When the camera's own processing is not known, the source line says "camera
+  processing unknown". It only says "as recorded" when the server says so.</li>
+<li>WAV keeps the short description (processing first) in the Broadcast Wave
+  chunk, one line for each step in its coding history, and everything in the
+  comment. FLAC writes the same text, and also Species, Call Type, Certainty and
+  Notes as fields of their own. M4A carries the title, the recording date and the
+  description.</li>
+<li>M4A is written at 160 kbit/s when your Mac's encoder allows it, which keeps the
+  whole band. If it does not, the Saved line says the file keeps sound up to
+  about 16 kHz.</li>
+</ul>
+<h3 id="the-station">The station</h3>
+<p>The <strong>Recording</strong> section has a <strong>Station…</strong> button. It opens a form for where
+and how this camera's sound is recorded: site name, latitude and longitude,
+elevation, habitat, microphone or recorder, gain setting, recordist, licence
+(for example "CC BY-NC 4.0") and the site's time zone. Every field is optional.
+You fill it in once for each camera. It is saved on this Mac only, and a
+one-line summary shows under the button. Nothing is sent to the server.</p>
+<p><img alt="The Station form, filled in for a back garden: site name, latitude, longitude, elevation, habitat, microphone or recorder, gain setting, recordist, licence and time zone, with Cancel and Save at the bottom." class="shot-column" src="../img/sound-station.jpg" /></p>
+<p>What you fill in goes into every export. Anything left empty is left out.</p>
+<ul>
+<li>WAV puts the recordist in the Broadcast Wave originator (it says Elsinore when
+  there is none), and the recordist, licence and site name in the file's
+  artist, copyright and archival location fields. The comment has the rest.</li>
+<li>FLAC writes Site, Latitude, Longitude, Elevation, Habitat, Microphone, Gain,
+  Recordist, Artist, License and Site_Timezone as fields of their own, and the
+  selection's Count and Analyst.</li>
+<li>M4A carries the recordist as the artist, the licence as the copyright, and
+  the rest in the comment.</li>
+<li>The selection table ends with the station columns, the same on every row.</li>
+<li>A kept recording carries the station in its record. Records kept before this
+  existed simply have none.</li>
+</ul>
+<p>The site time zone sets every time in exports: the file names, the dates in the
+files and the table's date and clock columns. The UTC offset is always written
+with the time. With <strong>Same as this Mac</strong> every time uses this Mac's zone. The
+times shown on screen do not change.</p>
+<h3 id="the-selection-table">The selection table</h3>
+<p>The table uses Raven's column names, so it opens cleanly in Raven Pro. In
+order, it has Selection, View, Channel, Begin Time (s), End Time (s), Low Freq
+(Hz), High Freq (Hz), Delta Time (s), the date, the clock time to the
+millisecond and the UTC offset, Begin File and File Offset (s). Then come the
+measurements, Peak Freq (Hz) first. After them come Species, Call Type,
+Certainty, Notes, Annotation, Measured On and a gap note. The columns after
+those are Count, Analyst, and the station: Site, Latitude, Longitude, Elevation
+(m), Habitat, Microphone, Gain, Recordist, Licence and Site Time Zone. A cell is
+blank where there is nothing to say.</p>
+<p>The inspector and the table name the same measurements a little differently,
+because the table keeps Raven's names:</p>
+<table>
+<thead>
+<tr>
+<th>On screen</th>
+<th>In the table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Begin, End</td>
+<td>Begin Time (s), End Time (s)</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>Delta Time (s)</td>
+</tr>
+<tr>
+<td>Low, High</td>
+<td>Low Freq (Hz), High Freq (Hz)</td>
+</tr>
+<tr>
+<td>Peak frequency</td>
+<td>Peak Freq (Hz)</td>
+</tr>
+<tr>
+<td>Centre frequency</td>
+<td>Center Freq (Hz)</td>
+</tr>
+<tr>
+<td>5% frequency, 95% frequency</td>
+<td>Freq 5% (Hz), Freq 95% (Hz)</td>
+</tr>
+<tr>
+<td>90% bandwidth</td>
+<td>BW 90% (Hz)</td>
+</tr>
+<tr>
+<td>Band level</td>
+<td>Inband Power (dB FS)</td>
+</tr>
+<tr>
+<td>Duration 90%</td>
+<td>Dur 90% (s)</td>
+</tr>
+<tr>
+<td>Peak time</td>
+<td>Peak Time (s)</td>
+</tr>
+<tr>
+<td>Max power</td>
+<td>Max Power (dB FS)</td>
+</tr>
+<tr>
+<td>SNR</td>
+<td>SNR (dB)</td>
+</tr>
+<tr>
+<td>Clipped</td>
+<td>Clipped Samples</td>
+</tr>
+<tr>
+<td>RMS level (whole band)</td>
+<td>not in the table</td>
+</tr>
+</tbody>
+</table>
+<p>Every number in the table is measured on the original audio, the same as the
+numbers on screen, even when you export the cleaned copy. The Measured On column
+says so. Tabs and line breaks in a note become spaces.</p>
+<p><strong>File &gt; Save Selection Table</strong> writes just the table for the open recording,
+with no audio. <strong>Edit &gt; Copy Selection Table</strong> puts it on the clipboard.</p>
+<p>With <strong>Clock time</strong> on, the Selections table under the picture shows time of day
+to the millisecond, and lists the selections from earliest to latest. Each keeps
+its own number.</p>
 <h2 id="finding-sounds">Finding sounds</h2>
 <p>The list on the left shows the sightings that have a recording, newest first,
-grouped by day. Above the picture, the <strong>48-hour strip</strong> shows the camera's
+grouped by day, with your kept recordings in a section above them. Click a row to
+open it, and refresh the list with the arrow button or <strong>File &gt; Refresh Sightings</strong>
+(Command-R). Above the picture, the <strong>48-hour strip</strong> shows the camera's
 microphone history: where it has audio (gaps stay dark), the day boundaries,
 a marker for each sighting, and a row of activity that shows when sounds
 happened. Click the strip to open a window of recording centred on that time,
 or a marker to open that sighting. The arrows and the length menu step the
 window earlier or later and make it 1, 2, 5 or 10 minutes long. If the camera
 cannot give its history, the strip says why in a sentence instead.</p>
-<p><img alt="Step 13 of the tour, Finding sounds. The 48-hour strip above the picture is outlined; in the tour it holds a note that a camera's history would be drawn there." class="shot-wide" src="../img/sound-tour-strip.jpg" /></p>
+<p>Under the strip is a row of hour marks. Every hour has a tick, and every sixth
+hour has a label. They use your Mac's local time. Night hours, from 8 PM to
+6 AM, are shaded blue so you can see where each night starts and ends. Move the
+pointer over the strip and its time shows next to the title.</p>
+<p>Two buttons at the top right take you to the quiet hours. <strong>Last night</strong> opens
+the history at the most recent 8 PM. <strong>Dawn</strong> opens it at the most recent 5 AM,
+where the morning chorus starts. A button is dimmed, with a tip that says why,
+when that time is outside the history the camera has kept. If the camera has
+kept less than a day, the button opens at the start of what it has, as long as
+some of that night or dawn is in it. On a narrow window the buttons show only
+their icons.</p>
+<p><img alt="Step 15 of the tour, The 48-hour strip. The strip above the picture is outlined. In the tour it holds a note that a camera's history would be drawn there, and a Tutorial sample badge." class="shot-wide" src="../img/sound-tour-strip.jpg" /></p>
+<h2 id="zoom-and-contrast">Zoom and contrast</h2>
+<p>This is the optional last step of the tour. The toolbar has two rows. The top
+row is for listening and moving around, and the second row sets how the picture
+is made.</p>
+<p>On the top row, the plus and minus buttons zoom in and out around the middle of
+what you see, <strong>Fit</strong> shows the whole recording, and the number beside them is
+how many seconds the picture spans. You can also pinch, or scroll while holding
+Command, and scrolling pans. To fit the picture to one selection, double-click
+it, or choose <strong>Sound &gt; Zoom to Selection</strong> (Control-Command-J). It shows the
+selection with a margin of a quarter of its length on each side, and sets the
+pitch range to the selection's band with the same margin, rounded outward to
+round numbers. Fit brings back the whole recording in time; the <strong>Frequency</strong>
+menus, or <strong>Sound &gt; Reset Frequency Range</strong>, bring back the pitch range. When
+the range is not one of the menu's fixed choices, the menu shows the value in
+use. The rest of the top row is Play, the speed, Lower pitch or Same pitch,
+Original | Cleaned | Removed, Gain, the level meter and Keep.</p>
+<p>The second row sets how the picture is made:</p>
+<ul>
+<li><strong>FFT size</strong> is how many samples each slice of the picture uses. Each choice
+  shows what it trades, at the recording's own sample rate, for example
+  "1,024 · 21 ms · 47 Hz": a slice 21 milliseconds long, and two pitches 47 Hz
+  apart or more show as two. A short size shows timing, such as clicks. A long
+  size separates close pitches, such as owl hoots, grouse drumming and hum. The
+  sizes run from 256 to 8,192.</li>
+<li><strong>Frequency</strong> is the lowest and highest pitch drawn.</li>
+<li>The colour map (Magma, Viridis or Grey), a <strong>Linear</strong> or <strong>Log</strong> pitch axis,
+  <strong>Hum lines</strong>, <strong>Clock time</strong> and <strong>Waveform</strong>.</li>
+<li><strong>Contrast</strong>, with the range it is set to beside it.</li>
+</ul>
+<p>The controls that move into the <strong>More</strong> menu when a row is too narrow are
+listed under Gain above.</p>
+<h3 id="contrast">Contrast</h3>
+<p>Press <strong>Contrast</strong> and a small panel opens with two sliders. The <strong>Floor</strong>
+slider is the quietest level that shows: anything quieter than it draws black.
+The <strong>Ceiling</strong> slider is the loudest level that is still told apart: anything
+louder draws as bright as it can be. Raise the floor to hide faint noise; lower
+the ceiling to lift a quiet call. The panel shows the range in decibels, such as
+"−100 to −45 dB", and <strong>Reset</strong> returns to the contrast the recording
+suggested. The same range sits beside the Contrast button, so you can see it
+with the panel closed.</p>
+<p>The bar down the right edge of the picture shows the colours. It is labelled
+<strong>dB re full-scale tone</strong>: levels are in dBFS, as set out under Levels in The
+numbers, so quieter sounds read as negative numbers. Hover over the bar, over a
+striped gap, or over a dashed hum line to see what it is. A gap says "No audio
+recorded here". A hum line says "Known machine hum at 1.5 kHz", for example. A
+very short click reads lower in the colours when the FFT size is longer, because
+a longer slice spreads it out.</p>
+<p><img alt="Step 16 of the tour, the optional step on zoom and contrast. Both toolbar rows are outlined, showing the zoom buttons and Fit at the left of the top row and Contrast with its range at the right of the second. The picture below is zoomed in on the calls." class="shot-wide" src="../img/sound-tour-zoom.jpg" /></p>
+<h3 id="the-waveform">The waveform</h3>
+<p>Press <strong>Waveform</strong> (or choose <strong>View &gt; Waveform</strong>) and a slim strip appears
+above the picture, on the same time axis: it has the same width, follows the
+same zoom and pan, and the playhead and the selected selection run through it,
+so a click in the strip sits straight above its trace in the picture. Clicking
+the strip moves the playhead, as clicking the picture does. Clicks and wing
+beats are easier to time on a waveform than on a spectrogram. The strip always
+shows the original audio, even while you listen to Cleaned or Removed, with a
+faint zero line. The lane is scaled to the loudest moment in the recording
+(rounded up to the next 6 dB, never below -60 dBFS), so a quiet camera's calls
+still stand out, and the scale never changes as you zoom or pan. A caption at
+the top left, such as "Full height -24 dBFS", says what the full height is.
+Stretches that are clipped (two or more samples in a row at full scale) are red
+on the trace, and a thin red mark runs along the top edge of the strip, so you
+can see them even when the whole recording is on screen. Time that was not
+recorded is hatched, as in the picture. The strip takes 56 points of height from
+the picture; it is off until you turn it on, and the window remembers your
+choice.</p>
+<p><img alt="The Sound window with the waveform lane on, over a recording with a clipped stretch. The lane sits above the picture on the same time axis, with the caption Full height 0 dBFS. The clipped stretch is solid red, a small train of clicks is thin lines, and a time with no audio is hatched. The Recording section shows Peak level 0.0 dBFS and Clipped in red." class="shot-wide" src="../img/sound-waveform-clipped.jpg" /></p>
+<h2 id="when-a-recording-will-not-open">When a recording will not open</h2>
+<p>While a recording loads, the picture area says so and has a <strong>Cancel</strong> button.
+Cancel puts back the recording you had open, or the empty window if there was
+none. The right-hand column says "Loading…" until it is done.</p>
+<p>If it cannot open, the message says why:</p>
+<ul>
+<li><strong>The camera has deleted this recording's audio.</strong> There is nothing to
+  retry. If the time is still inside the 48-hour history, <strong>Open the 48-hour
+  history at this time</strong> opens that stretch instead. The message also suggests
+  pressing <strong>Keep</strong> next time, before the camera clears the audio.</li>
+<li><strong>The recording didn't arrive.</strong> The network, the server or the camera was too
+  slow or did not answer. <strong>Retry</strong> is offered here, and only here.</li>
+<li><strong>The recording arrived, but its audio could not be read.</strong> The file itself is
+  the problem, so trying again would give the same result.</li>
+</ul>
+<p>If the server has no microphone source at all, the middle of the window shows
+one sentence, "Sound needs a microphone source on your camera server.", and a
+<strong>How to set it up</strong> button that opens this page.</p>
 <h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<p>Everything the toolbar and the right-hand column do is also in the menu bar
+while the Sound window is in front, and dimmed when it cannot act:</p>
+<ul>
+<li><strong>File</strong>: Export Selection, Share Selection, Export Whole Recording, Keep
+  Recording, Save Selection Table and Refresh Sightings.</li>
+<li><strong>Edit</strong>: Delete Selection and Copy Selection Table.</li>
+<li><strong>View</strong>: Show Hints, Hum Lines, Clock Time, Waveform and Frequency Axis (Linear or Log).</li>
+<li><strong>Sound</strong>: Play or Pause, Play Selection, Loop Selection, Speed (1x, 0.5x,
+  0.25x), Slow Playback (Lower Pitch or Same Pitch), Gain Up, Gain Down,
+  Automatic Gain, Reset Gain, Listening (Original, Cleaned or Removed), Band
+  Only, then the moves, Find More Like This and the view listed below.</li>
+</ul>
+<p>A check mark shows a switch that is on, and the choice in force in a group. The
+app's Playback menu belongs to the camera pages, so the Sound window's own play
+and pause is in the Sound menu.</p>
 <p>These keys work in the Sound window when no text field is being edited:</p>
 <table>
 <thead>
@@ -200,7 +611,15 @@ cannot give its history, the strip says why in a sentence instead.</p>
 <tbody>
 <tr>
 <td>Space</td>
-<td>Play or pause</td>
+<td>Play or pause (a button, checkbox, pop-up menu, segmented control or list that has the keyboard uses Space itself)</td>
+</tr>
+<tr>
+<td>Left, Right</td>
+<td>Pan the picture half a screen earlier or later (hold to keep going)</td>
+</tr>
+<tr>
+<td>Up, Down</td>
+<td>Previous or next selection, while the picture has the keyboard or nothing does</td>
 </tr>
 <tr>
 <td>Backslash</td>
@@ -212,11 +631,15 @@ cannot give its history, the strip says why in a sentence instead.</p>
 </tr>
 <tr>
 <td>1 to 9</td>
-<td>Apply a recent species to the selected box</td>
+<td>Apply a recent species to the selected selection</td>
 </tr>
 <tr>
 <td>Delete</td>
-<td>Delete the selected box</td>
+<td>Delete the selected selection (while the picture has the keyboard), or reject the current match while the Find more like this bar is showing</td>
+</tr>
+<tr>
+<td>Return</td>
+<td>Accept the current match while the Find more like this bar is showing</td>
 </tr>
 <tr>
 <td>Command-R</td>
@@ -224,10 +647,27 @@ cannot give its history, the strip says why in a sentence instead.</p>
 </tr>
 <tr>
 <td>Command-E</td>
-<td>Export the selected box</td>
+<td>Export the selected selection</td>
+</tr>
+<tr>
+<td>Command-Shift-E</td>
+<td>Share the selected selection</td>
+</tr>
+<tr>
+<td>Command-K</td>
+<td>Keep the open recording</td>
+</tr>
+<tr>
+<td>Command-equals, Command-minus</td>
+<td>Zoom the picture in and out</td>
 </tr>
 </tbody>
 </table>
+<p>In a list, a table, a pop-up menu, a slider or a segmented control, the arrow
+keys do what that control does. Species, notes and the Begin, End, Low and High
+fields get every key. Command-equals and Command-minus zoom the Sound picture in
+and out while the Sound window is in front (the Reel menu's Zoom In and Zoom Out
+act on the picture then). Command-zero stays with the camera pages.</p>
 <p>The <strong>Sound</strong> menu lists the rest. Each of them is Control-Command plus a key:</p>
 <table>
 <thead>
@@ -247,19 +687,35 @@ cannot give its history, the strip says why in a sentence instead.</p>
 </tr>
 <tr>
 <td>] and [</td>
-<td>Next or previous box</td>
+<td>Next or previous selection</td>
 </tr>
 <tr>
 <td>P</td>
-<td>Play the selected box</td>
+<td>Play the selection</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Find more like the selection</td>
 </tr>
 <tr>
 <td>= and -</td>
 <td>Zoom in and out</td>
 </tr>
 <tr>
+<td>Shift with = and -</td>
+<td>Gain up and down, 6 dB a step</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Automatic gain on or off</td>
+</tr>
+<tr>
 <td>0</td>
 <td>Fit the recording</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Zoom to the selection</td>
 </tr>
 <tr>
 <td>. and ,</td>
@@ -272,7 +728,7 @@ cannot give its history, the strip says why in a sentence instead.</p>
 </tbody>
 </table>
 <footer class="pagefoot">
-<p>Last updated: December 29, 2026</p>
+<p>Last updated: December 30, 2026</p>
 <p>Elsinore is not affiliated with the Frigate project. Contact:
 <a href="mailto:helicopterrun@gmail.com">helicopterrun@gmail.com</a></p>
 <p><a href="../index.html">Home</a> &middot; <a href="../support.html">Support</a> &middot;
